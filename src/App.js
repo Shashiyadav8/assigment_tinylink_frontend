@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.jsx
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Dashboard from './pages/Dashboard';
+import StatsPage from './pages/StatsPage';
+import Health from './components/Health';
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-root">
+      <Header />
+
+      <main className="container" style={{ paddingTop: '1.25rem' }}>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/code/:code" element={<StatsPage />} />
+
+          {/* Accept both paths so header links and direct URLs work */}
+          <Route path="/healthz" element={<Health />} />
+          <Route path="/health" element={<Health />} />
+        </Routes>
+      </main>
     </div>
   );
 }
-
-export default App;

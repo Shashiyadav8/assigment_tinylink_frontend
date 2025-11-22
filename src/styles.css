@@ -1,0 +1,245 @@
+/* src/styles.css — refreshed full stylesheet */
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #6b21a8;
+  --accent: #7c3aed;
+  --danger: #dc2626;
+  --radius: 12px;
+  --max-width: 1100px;
+  --container-padding: 1.25rem;
+  --shadow: 0 6px 20px rgba(16,24,40,0.06);
+  --glass: rgba(255,255,255,0.8);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+  line-height:1.45;
+}
+
+/* Layout */
+.container{
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+/* Header */
+.site-header{
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  backdrop-filter: blur(4px);
+}
+.site-header .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem var(--container-padding);
+}
+.brand a{
+  display:inline-block;
+  color:var(--primary);
+  font-weight:800;
+  font-size:1.25rem;
+  text-decoration:none;
+  letter-spacing:0.2px;
+}
+.header-nav {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.nav-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:0.6rem;
+  padding:0.45rem 0.95rem;
+  border-radius:9999px;
+  cursor:pointer;
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:600;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all .15s ease;
+}
+.nav-pill:hover { background: rgba(124,58,237,0.08); color:var(--accent); transform: translateY(-1px); }
+.nav-pill.active { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.14); }
+
+/* Hero / title */
+.page-hero{
+  background:#fff;
+  padding:1.5rem var(--container-padding);
+  margin-bottom:1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Cards */
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding:1.25rem;
+  box-shadow: var(--shadow);
+  margin-bottom:1rem;
+}
+
+/* Headings */
+h2{ margin:0 0 1rem 0; font-size:1.5rem; }
+h3{ margin:0 0 0.75rem 0; font-size:1.15rem; }
+
+/* Form */
+.link-form label{ display:block; font-size:0.95rem; color:var(--muted); margin-bottom:0.35rem; }
+.input-row{ display:flex; gap:0.75rem; align-items:flex-start; flex-wrap:wrap; }
+.link-form input[type="text"], .link-form input[type="url"]{
+  padding:0.6rem 0.65rem;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.08);
+  background:#fff;
+  min-width:280px;
+  flex:1 1 380px;
+  font-size:0.95rem;
+  outline-offset: 2px;
+}
+.small-input{ width:160px; flex:0 0 160px; }
+
+/* Form actions */
+.form-actions{ margin-top:0.75rem; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; }
+.button{
+  display:inline-block;
+  padding:0.55rem 0.9rem;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  font-size:0.95rem;
+}
+.button-primary{ background:var(--primary); color:#fff; box-shadow: 0 6px 18px rgba(99,102,241,0.08); }
+.button-ghost{ background:transparent; color:var(--muted); border:1px solid rgba(15,23,42,0.06); }
+
+/* Alerts */
+.error{ color:var(--danger); margin-top:0.5rem; font-weight:600; }
+.success{ color: #059669; margin-top:0.5rem; font-weight:600; }
+
+/* Table */
+.links-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.95rem;
+}
+.links-table thead th{
+  text-align:left;
+  padding:0.9rem 0.6rem;
+  color:var(--muted);
+  font-weight:700;
+  font-size:0.95rem;
+  border-bottom:1px solid rgba(15,23,42,0.05);
+}
+.links-table tbody td{
+  padding:0.85rem 0.6rem;
+  border-bottom:1px dashed rgba(15,23,42,0.03);
+  vertical-align:middle;
+}
+.code-link{ color:var(--accent); font-weight:700; text-decoration:underline; margin-right:0.5rem; }
+.links-row:hover td{ background:rgba(99,102,241,0.02); }
+
+/* Actions */
+.actions { display:flex; gap:0.6rem; align-items:center; }
+.link-btn{ color:var(--danger); background:transparent; border:none; cursor:pointer; font-weight:700; }
+
+/* small copy button */
+.copy-btn{
+  border:1px solid rgba(15,23,42,0.06);
+  padding:0.25rem 0.45rem;
+  border-radius:8px;
+  cursor:pointer;
+  background:#fff;
+  font-size:0.85rem;
+  color:var(--muted);
+}
+
+/* Stats table */
+.stat-table th{ text-align:left; padding-right:1rem; font-weight:700; color:var(--muted); }
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  background: #111827;
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.3);
+  font-weight:600;
+  min-width: 160px;
+}
+
+/* Footer */
+.site-footer{ padding:2rem var(--container-padding); text-align:left; color:var(--muted); }
+
+/* Responsive */
+@media (max-width:820px){
+  .input-row { flex-direction:column; }
+  .link-form input { width:100%; }
+  .links-table thead { display:none; }
+  .links-table tbody td{ display:block; padding:0.75rem 0; }
+  .links-table tbody tr{ margin-bottom:1rem; display:block; background:#fff; border-radius:10px; padding:0.5rem; box-shadow:var(--shadow); }
+  .links-table tbody td::before{
+    content: attr(data-label);
+    display:block;
+    font-weight:700;
+    color:var(--muted);
+    margin-bottom:0.25rem;
+  }
+}
+/* Health indicator pill */
+.health-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all .15s ease;
+  color: var(--primary);
+}
+
+/* Green OK */
+.health-pill.green {
+  background: #16a34a22; /* light green */
+  color: #16a34a;
+  border-color: #16a34a55;
+}
+.health-pill.green:hover {
+  background: #16a34a33;
+}
+
+/* Red Error */
+.health-pill.red {
+  background: #dc262622; /* light red */
+  color: #dc2626;
+  border-color: #dc262655;
+}
+.health-pill.red:hover {
+  background: #dc262633;
+}
